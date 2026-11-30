@@ -310,6 +310,24 @@ function addQuestion() {
 
   document.getElementById('questionMessage').innerText =
     'Question added! Total questions: ' + examQuestions.length;
+  const display = document.getElementById('questionsDisplay');
+
+display.innerHTML = '';
+
+examQuestions.forEach((q, index) => {
+  const item = document.createElement('li');
+
+  item.innerHTML =
+    '<strong>' + (index + 1) + '. ' + q.question + '</strong>' +
+    '<br>A. ' + q.options.A +
+    '<br>B. ' + q.options.B +
+    '<br>C. ' + q.options.C +
+    '<br>D. ' + q.options.D +
+    '<br>Correct answer: ' + q.answer +
+    '<br>Marks: ' + q.marks;
+
+  display.appendChild(item);
+});
 
   document.getElementById('questionText').value = '';
   document.getElementById('optionA').value = '';
