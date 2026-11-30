@@ -305,6 +305,31 @@ const supabaseClient = window.supabase.createClient(
 }
 let examQuestions = [];
 
+  function changeQuestionType() {
+  const type = document.getElementById("questionType").value;
+  const info = document.getElementById("questionTypeInfo");
+
+  if (type === "mcq") {
+    info.innerText = "Enter a question with four answer options and select the correct answer.";
+  }
+
+  else if (type === "listening") {
+    info.innerText = "Add an audio recording and enter questions about what students hear. Audio upload will be added next.";
+  }
+
+  else if (type === "reading") {
+    info.innerText = "Add a reading passage followed by comprehension questions.";
+  }
+
+  else if (type === "matching") {
+    info.innerText = "Create matching pairs, such as German words and English meanings.";
+  }
+
+  else if (type === "speaking") {
+    info.innerText = "Students will record their German speaking responses. Recording support will be added next.";
+  }
+  }
+  
 function addQuestion() {
   const question = document.getElementById('questionText').value.trim();
   const A = document.getElementById('optionA').value.trim();
