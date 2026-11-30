@@ -178,6 +178,16 @@ const supabaseClient = window.supabase.createClient(
   'https://cjhhkeomwwfjqotxozia.supabase.co/rest/v1/',
   'sb_publishable_cF3F_gvchAjPWfeEpvxf_w__Sgjlx8s'
 );
+  supabaseClient
+  .from('test_connection')
+  .select('*')
+  .then(({ data, error }) => {
+    alert(
+      error
+        ? 'Supabase responded, but the table query failed: ' + error.message
+        : 'Supabase connection successful!'
+    );
+  });
 </script>
 </body>
   </html>
