@@ -326,7 +326,12 @@ let examQuestions = [];
   function changeQuestionType() {
   const type = document.getElementById("questionType").value;
   const info = document.getElementById("questionTypeInfo");
+const readingFields = document.getElementById("readingFields");
 
+readingFields.style.display =
+  type === "reading" ? "block" : "none";
+
+    
   if (type === "mcq") {
     info.innerText = "Enter a question with four answer options and select the correct answer.";
   }
