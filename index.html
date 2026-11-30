@@ -230,6 +230,21 @@ const supabaseClient = window.supabase.createClient(
 
   document.getElementById(page).style.display = 'block';
   }
+  function selectLevel(level) {
+  document.getElementById('studentWelcome').innerText =
+    'Welcome! Your selected level is ' + level;
+}
+
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert('You have logged out successfully.');
+    showPage('login');
+  }
+}
 
 async function registerUser() {
   const name = document.getElementById('registerName').value;
