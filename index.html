@@ -461,30 +461,36 @@ function displayQuestion() {
   const q = practiceQuestions[currentQuestion];
 
   document.getElementById("examProgress").innerText =
-    "Question " + (currentQuestion + 1) + " of " + practiceQuestions.length;
+    "QUESTION " + (currentQuestion + 1) + " OF " + practiceQuestions.length;
 
   document.getElementById("examQuestion").innerText = q.question;
+
+  document.getElementById("examProgressBar").style.width =
+    ((currentQuestion + 1) / practiceQuestions.length * 100) + "%";
 
   const area = document.getElementById("examOptions");
   area.innerHTML = "";
 
   q.options.forEach((option, index) => {
-    const label = document.createElement("label");
-    const radio = document.createElement("input");
+    const card = document.createElement("button");
 
-    radio.type = "radio";
-    radio.name = "examAnswer";
-    radio.value = index;
-    radio.checked = studentAnswers[currentQuestion] === index;
+    card.type = "button";
+    card.innerText = String.fromCharCode(65 + index) + "   " + option;
 
-    radio.onchange = () => {
+    card.style.cssText =
+      "display:block;width:100%;padding:16px;margin:10px 0;" +
+      "text-align:left;border:2px solid " +
+      (studentAnswers[currentQuestion] === index ? "#16a34a" : "#e2e8f0") +
+      ";border-radius:12px;background:" +
+      (studentAnswers[currentQuestion] === index ? "#f0fdf4" : "white") +
+      ";color:#0f172a;font-size:16px;cursor:pointer;";
+
+    card.onclick = function() {
       studentAnswers[currentQuestion] = index;
+      displayQuestion();
     };
 
-    label.appendChild(radio);
-    label.appendChild(document.createTextNode(" " + option));
-    area.appendChild(label);
-    area.appendChild(document.createElement("br"));
+    area.appendChild(card);
   });
 }
 
