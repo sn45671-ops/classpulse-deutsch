@@ -50,7 +50,27 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
   <button onclick="showPage('login')">Login</button>
 <button onclick="showPage('register')">Register</button>
 </nav>
+<section id="login" style="display:none; padding:20px;">
+  <h2>Student / Teacher Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email address">
+  <br><br>
+  <input type="password" id="loginPassword" placeholder="Password">
+  <br><br>
+  <button onclick="loginUser()">Login</button>
+  <p>New here? <button onclick="showPage('register')">Register</button></p>
+</section>
 
+<section id="register" style="display:none; padding:20px;">
+  <h2>Create Account</h2>
+  <input type="text" id="registerName" placeholder="Full name">
+  <br><br>
+  <input type="email" id="registerEmail" placeholder="Email address">
+  <br><br>
+  <input type="password" id="registerPassword" placeholder="Password (minimum 6 characters)">
+  <br><br>
+  <button onclick="registerUser()">Register</button>
+  <p>Already registered? <button onclick="showPage('login')">Login</button></p>
+</section>
 <main>
 <section id="home" class="page active">
 <div class="welcome">
