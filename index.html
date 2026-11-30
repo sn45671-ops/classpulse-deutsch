@@ -391,21 +391,46 @@ showPage('student');
   }
 }
 </script>
-<section id="practiceExam" style="display:none; padding:20px;">
-  <h2>German Practice Exam</h2>
+<section id="practiceExam" style="display:none; padding:20px; background:#f8fafc; min-height:100vh;">
 
-  <p id="examProgress">Question 1</p>
-  <h3 id="examQuestion"></h3>
+  <div style="max-width:650px; margin:auto;">
 
-  <div id="examOptions"></div>
+    <h2 style="color:#166534;">ClassPulse Deutsch</h2>
+    <p style="color:#64748b;">A1 • Interactive Examination</p>
 
-  <br>
-  <button onclick="previousQuestion()">Previous</button>
-  <button onclick="nextQuestion()">Next</button>
-  <button onclick="submitExam()">Submit Exam</button>
+    <div style="background:white; padding:18px; border-radius:16px; margin-top:20px;">
 
-  <h3 id="examResult"></h3>
+      <div style="display:flex; justify-content:space-between;">
+        <strong>GRAMMAR PRACTICE</strong>
+        <span style="color:#16a34a;">Practice</span>
+      </div>
+
+      <div style="background:#e2e8f0; height:7px; border-radius:10px; margin:18px 0;">
+        <div id="examProgressBar" style="background:#16a34a; height:7px; width:0%; border-radius:10px;"></div>
+      </div>
+
+      <p id="examProgress" style="color:#64748b;">Question 1</p>
+
+      <h2 id="examQuestion" style="color:#0f172a; margin:25px 0;"></h2>
+
+      <div id="examOptions"></div>
+
+      <div style="display:flex; justify-content:space-between; margin-top:25px; gap:10px;">
+        <button onclick="previousQuestion()" style="padding:12px; border:1px solid #cbd5e1; border-radius:10px; background:white;">← Previous</button>
+
+        <button onclick="nextQuestion()" style="padding:12px 20px; border:0; border-radius:10px; background:#166534; color:white;">Next →</button>
+      </div>
+
+      <button onclick="submitExam()" style="width:100%; margin-top:18px; padding:14px; border:0; border-radius:10px; background:#15803d; color:white; font-weight:bold;">
+        Submit Examination
+      </button>
+
+      <h3 id="examResult" style="color:#166534;"></h3>
+
+    </div>
+  </div>
 </section>
+  
 
 <script>
 const practiceQuestions = [
