@@ -565,6 +565,18 @@ function submitExam() {
 
   document.getElementById("examResult").innerText =
     "Examination submitted successfully!";
+  const retryButton = document.createElement("button");
+
+retryButton.innerText = "Retry Wrong Questions";
+
+retryButton.style.cssText =
+  "width:100%;padding:14px;margin-top:15px;" +
+  "background:#166534;color:white;border:0;" +
+  "border-radius:10px;font-weight:bold;";
+
+retryButton.onclick = retryWrongQuestions;
+
+document.getElementById("examOptions").appendChild(retryButton);
 }
 </script>
 </body>
