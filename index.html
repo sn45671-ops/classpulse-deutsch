@@ -249,7 +249,9 @@ async function loginUser() {
   if (error) {
     alert(error.message);
   } else {
-    alert('Login successful!');
+    alert('Login successful! Welcome ' + data.user.email);
+
+showPage('student');
   }
 }
 </script>
