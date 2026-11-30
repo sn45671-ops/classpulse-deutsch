@@ -295,13 +295,48 @@ const speech=new SpeechSynthesisUtterance("Guten Tag! Wie geht es Ihnen?");
 speech.lang="de-DE";
 speechSynthesis.speak(speech);
 }
-function saveDraft(){
-const name=document.getElementById('examName').value;
-const date=document.getElementById('examDate').value;
-const message=document.getElementById('teacherMessage');
-if(!name||!date){message.textContent="Please enter an exam name and date.";return;}
-message.textContent="Draft details entered. Online exam scheduling will be added with the database.";
+
+async function saveDraft() {
+  const name = document.getElementById('examName').value.trim();
+  const date = document.getElementById('examDate').value;
+  const level = document.getElementById('level').value;
+  const duration = Number(document.getElementById('duration').value);
+  const message = document.getElementById('teacherMessage');
+
+  if (!name || !date) {
+    message.textContent = "Please enter an exam name and date.";
+    return;
+  }
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('exams')
+    .insert({
+      title: name,
+      teacher_id: user.id,
+      cefr_level: level,
+      scheduled_at: date,
+      duration_minutes: duration,
+      is_published: false
+    })
+    .select()
+    .single();
+
+  if (error) {
+    message.textContent = "Save failed: " + error.message;
+    return;
+  }
+
+  window.currentExamId = data.id;
+  message.textContent = "Exam draft saved successfully!";
 }
+  
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
