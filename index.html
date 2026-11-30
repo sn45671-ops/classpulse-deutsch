@@ -512,18 +512,48 @@ function submitExam() {
   if (examSubmitted) return;
 
   let score = 0;
+  let resultHTML = "";
 
   practiceQuestions.forEach((q, index) => {
-    if (studentAnswers[index] === q.answer) score++;
+    const selected = studentAnswers[index];
+    const correct = selected === q.answer;
+
+    if (correct) score++;
+
+    resultHTML += `
+      <div style="padding:15px;margin:12px 0;border-radius:12px;
+        background:${correct ? '#f0fdf4' : '#fef2f2'};
+        border:1px solid ${correct ? '#16a34a' : '#dc2626'};">
+
+        <strong>Question ${index + 1}: ${q.question}</strong>
+
+        <p style="color:${correct ? '#15803d' : '#dc2626'};">
+          ${correct ? '✓ Correct' : '✗ Wrong'}
+        </p>
+
+        <p>Your answer: ${
+          selected === undefined ? 'Not answered' : q.options[selected]
+        }</p>
+
+        <p style="color:#15803d;font-weight:bold;">
+          Correct answer: ${q.options[q.answer]}
+        </p>
+      </div>
+    `;
   });
 
   examSubmitted = true;
 
-  document.getElementById("examOptions").innerHTML = "";
-  document.getElementById("examQuestion").innerText = "Exam completed!";
-  document.getElementById("examProgress").innerText = "Your result";
+  document.getElementById("examProgress").innerText = "EXAM COMPLETED";
+  document.getElementById("examQuestion").innerText = "Your Results";
+
+  document.getElementById("examOptions").innerHTML =
+    `<h2 style="color:#166534;">${score} / ${practiceQuestions.length}</h2>
+     <h3>${Math.round(score / practiceQuestions.length * 100)}% Score</h3>
+     ${resultHTML}`;
+
   document.getElementById("examResult").innerText =
-    "Your score: " + score + " / " + practiceQuestions.length;
+    "Examination submitted successfully!";
 }
 </script>
 </body>
