@@ -166,7 +166,22 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
 <label>Exam name</label>
 <input id="examName" placeholder="Example: A1 Grammar Test">
 <label>CEFR level</label>
-<select id="level"><option>A1</option><option>A2</option></select>
+<select id="level">
+  <option>A1</option>
+  <option>A2</option>
+  <option>B1</option>
+  <option>B2</option>
+  <option>C1</option>
+  <option>C2</option>
+</select>
+  <label>Exam type</label>
+<select id="examType">
+  <option value="listening">Listening (Hören)</option>
+  <option value="reading">Reading (Lesen)</option>
+  <option value="grammar">Grammar</option>
+  <option value="vocabulary">Vocabulary</option>
+  <option value="speaking">Speaking (Sprechen)</option>
+</select>
 <label>Exam date</label>
 <input type="date" id="examDate">
 <label>Duration (minutes)</label>
