@@ -196,7 +196,19 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
 <p id="teacherMessage"></p>
   <hr>
 <h3>Create Exam Questions</h3>
+<label>Question Format</label>
+<select id="questionType" onchange="changeQuestionType()">
+  <option value="mcq">Multiple Choice (MCQ)</option>
+  <option value="listening">Listening (Hören)</option>
+  <option value="reading">Reading (Lesen)</option>
+  <option value="matching">Matching</option>
+  <option value="speaking">Speaking (Sprechen)</option>
+</select>
 
+<div id="questionTypeInfo">
+  <p>Select a question format to create your examination question.</p>
+</div>
+  
 <label>Question</label>
 <textarea id="questionText" placeholder="Enter your German question"></textarea>
 
