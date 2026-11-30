@@ -281,7 +281,39 @@ const supabaseClient = window.supabase.createClient(
   document.getElementById('studentWelcome').innerText =
     'Welcome! Your selected level is ' + level;
 }
+let examQuestions = [];
 
+function addQuestion() {
+  const question = document.getElementById('questionText').value.trim();
+  const A = document.getElementById('optionA').value.trim();
+  const B = document.getElementById('optionB').value.trim();
+  const C = document.getElementById('optionC').value.trim();
+  const D = document.getElementById('optionD').value.trim();
+  const answer = document.getElementById('correctAnswer').value;
+  const marks = Number(document.getElementById('questionMarks').value);
+
+  if (!question || !A || !B || !C || !D || marks < 1) {
+    alert('Please complete all question fields.');
+    return;
+  }
+
+  examQuestions.push({
+    question,
+    options: { A, B, C, D },
+    answer,
+    marks
+  });
+
+  document.getElementById('questionMessage').innerText =
+    'Question added! Total questions: ' + examQuestions.length;
+
+  document.getElementById('questionText').value = '';
+  document.getElementById('optionA').value = '';
+  document.getElementById('optionB').value = '';
+  document.getElementById('optionC').value = '';
+  document.getElementById('optionD').value = '';
+}
+  
 async function logoutUser() {
   const { error } = await supabaseClient.auth.signOut();
 
