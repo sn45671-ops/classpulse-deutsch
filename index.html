@@ -59,7 +59,29 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:13px}
   <button onclick="loginUser()">Login</button>
   <p>New here? <button onclick="showPage('register')">Register</button></p>
 </section>
+<section id="student" style="display:none; padding:20px;">
+  <h2>Student Dashboard</h2>
+  <p id="studentWelcome">Welcome to ClassPulse Deutsch!</p>
 
+  <h3>My German Learning</h3>
+  <p>Choose your CEFR level:</p>
+
+  <button onclick="selectLevel('A1')">A1 Beginner</button>
+  <button onclick="selectLevel('A2')">A2 Elementary</button>
+  <button onclick="selectLevel('B1')">B1 Intermediate</button>
+  <button onclick="selectLevel('B2')">B2 Upper Intermediate</button>
+  <button onclick="selectLevel('C1')">C1 Advanced</button>
+  <button onclick="selectLevel('C2')">C2 Proficiency</button>
+
+  <h3>Practice German</h3>
+  <p>Listening • Reading • Grammar • Vocabulary • Speaking</p>
+
+  <h3>My Exam Results</h3>
+  <p id="studentResults">No exam results yet.</p>
+
+  <button onclick="logoutUser()">Logout</button>
+</section>
+  
 <section id="register" style="display:none; padding:20px;">
   <h2>Create Account</h2>
   <input type="text" id="registerName" placeholder="Full name">
