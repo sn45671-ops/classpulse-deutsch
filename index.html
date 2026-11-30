@@ -385,6 +385,110 @@ showPage('student');
   }
 }
 </script>
+<section id="practiceExam" style="display:none; padding:20px;">
+  <h2>German Practice Exam</h2>
+
+  <p id="examProgress">Question 1</p>
+  <h3 id="examQuestion"></h3>
+
+  <div id="examOptions"></div>
+
+  <br>
+  <button onclick="previousQuestion()">Previous</button>
+  <button onclick="nextQuestion()">Next</button>
+  <button onclick="submitExam()">Submit Exam</button>
+
+  <h3 id="examResult"></h3>
+</section>
+
+<script>
+const practiceQuestions = [
+  {
+    question: "Was bedeutet 'Guten Morgen'?",
+    options: ["Good night", "Good morning", "Good evening", "Goodbye"],
+    answer: 1
+  },
+  {
+    question: "Ich ___ aus Indien.",
+    options: ["kommen", "kommst", "komme", "kommt"],
+    answer: 2
+  },
+  {
+    question: "Was ist der Plural von 'das Kind'?",
+    options: ["die Kinder", "die Kinds", "der Kinder", "das Kindern"],
+    answer: 0
+  }
+];
+
+let currentQuestion = 0;
+let studentAnswers = [];
+let examSubmitted = false;
+
+function displayQuestion() {
+  if (examSubmitted) return;
+
+  const q = practiceQuestions[currentQuestion];
+
+  document.getElementById("examProgress").innerText =
+    "Question " + (currentQuestion + 1) + " of " + practiceQuestions.length;
+
+  document.getElementById("examQuestion").innerText = q.question;
+
+  const area = document.getElementById("examOptions");
+  area.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+
+    radio.type = "radio";
+    radio.name = "examAnswer";
+    radio.value = index;
+    radio.checked = studentAnswers[currentQuestion] === index;
+
+    radio.onchange = () => {
+      studentAnswers[currentQuestion] = index;
+    };
+
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(" " + option));
+    area.appendChild(label);
+    area.appendChild(document.createElement("br"));
+  });
+}
+
+function nextQuestion() {
+  if (currentQuestion < practiceQuestions.length - 1) {
+    currentQuestion++;
+    displayQuestion();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    displayQuestion();
+  }
+}
+
+function submitExam() {
+  if (examSubmitted) return;
+
+  let score = 0;
+
+  practiceQuestions.forEach((q, index) => {
+    if (studentAnswers[index] === q.answer) score++;
+  });
+
+  examSubmitted = true;
+
+  document.getElementById("examOptions").innerHTML = "";
+  document.getElementById("examQuestion").innerText = "Exam completed!";
+  document.getElementById("examProgress").innerText = "Your result";
+  document.getElementById("examResult").innerText =
+    "Your score: " + score + " / " + practiceQuestions.length;
+}
+</script>
 </body>
   </html>
   
