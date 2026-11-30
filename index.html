@@ -222,16 +222,7 @@ const supabaseClient = window.supabase.createClient(
   'https://cjhhkeomwwfjqotxozia.supabase.co',
   'sb_publishable_cF3F_gvchAjPWfeEpvxf_w__Sgjlx8s'
 );
-  supabaseClient
-  .from('test_connection')
-  .select('*')
-  .then(({ data, error }) => {
-    alert(
-      error
-        ? 'Supabase responded, but the table query failed: ' + error.message
-        : 'Supabase connection successful!'
-    );
-  });
+
   function showPage(page) {
   document.getElementById('login').style.display = 'none';
   document.getElementById('register').style.display = 'none';
