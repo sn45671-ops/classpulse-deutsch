@@ -578,6 +578,26 @@ retryButton.onclick = retryWrongQuestions;
 
 document.getElementById("examOptions").appendChild(retryButton);
 }
+  function retryWrongQuestions() {
+  const wrongQuestions = practiceQuestions.filter(
+    (q, index) => studentAnswers[index] !== q.answer
+  );
+
+  if (wrongQuestions.length === 0) {
+    alert("Excellent! You have no wrong answers.");
+    return;
+  }
+
+  practiceQuestions.splice(0, practiceQuestions.length, ...wrongQuestions);
+
+  studentAnswers = [];
+  currentQuestion = 0;
+  examSubmitted = false;
+
+  document.getElementById("examResult").innerText = "";
+
+  displayQuestion();
+  }
 </script>
 </body>
   </html>
